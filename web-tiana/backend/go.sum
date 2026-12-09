@@ -1,0 +1,8 @@
+github.com/tianacloud/sdk-go v1.2.0 h1:8X/6TTqzUU4JgqHKXjbvSQssVquC1gZDizcaw0h+HyI=
+github.com/tianacloud/sdk-go v1.2.0/go.mod h1:AOZaHOcz4zQs0GoLGOCTyAA4qr5om9xyJtFUylrlvw4=
+github.com/tianacloud/sdk-go-sqlite v1.0.2 h1:piFGwjNfCNJk+E1dehYk5sCXP2PDM21SomEwXJ7xxaM=
+github.com/tianacloud/sdk-go-sqlite v1.0.2/go.mod h1:YgeiwT6jw15jXPcLTBacKF0QNsb1EKiA220muVc36fI=
+golang.org/x/net v0.57.0 h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=
+golang.org/x/net v0.57.0/go.mod h1:KpXc8iv+r3XplLAG/f7Jsf9RPszJzdR0f58q9vGOuEU=
+golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=

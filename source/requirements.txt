@@ -1,0 +1,11 @@
+PySide6>=6.8,<7
+PyMuPDF>=1.25
+reportlab>=4.2
+numpy>=1.26
+opencv-python>=4.8
+Pillow>=10
+PyYAML>=6
+rapidocr-onnxruntime==1.4.4
+latex2mathml==3.81.1
+ziafont==0.11
+ziamath==0.13

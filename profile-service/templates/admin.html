@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安装登记 · AGMath</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+<main>
+  <header><strong>AGMath</strong><h1>安装登记</h1></header>
+  <section class="summary" aria-label="登记汇总">
+    <div><span>已登记安装</span><b>{{ counts.values() | sum }}</b></div>
+    <div><span>API 测试成功</span><b>{{ counts.get('connected', 0) }}</b></div>
+    <div><span>API 未配置</span><b>{{ counts.get('unconfigured', 0) }}</b></div>
+  </section>
+  <form>
+    <input aria-label="按昵称搜索" name="q" value="{{ query }}" placeholder="搜索昵称" maxlength="80">
+    <select aria-label="API 状态" name="status">
+      <option value="">全部 API 状态</option>
+      {% for key, label in statuses.items() %}
+      <option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">筛选</button>
+  </form>
+  <div class="results">
+    <table>
+      <thead><tr><th>昵称</th><th>个性签名</th><th>API 状态</th><th>首次登记（北京时间）</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><div class="person">
+            {% if row.has_avatar %}
+              <img src="{{ url_for('avatar', installation=row.id) }}" width="38" height="38" alt="">
+            {% else %}
+              <span class="placeholder" aria-hidden="true">{{ row.name[0] }}</span>
+            {% endif %}
+            <div><b>{{ row.name }}</b><small>{{ row.id[:8] }}</small></div>
+          </div></td>
+          <td>{{ row.signature or '—' }}</td>
+          <td><span class="status {{ row.api_status }}">{{ statuses[row.api_status] }}</span></td>
+          <td><time>{{ row.joined }}</time></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="empty">{{ '没有匹配的登记' if query or status else '还没有设备完成登记' }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page > 1 or has_next %}
+  <nav aria-label="登记分页">
+    {% if page > 1 %}<a href="{{ url_for('admin', q=query, status=status, page=page-1) }}">上一页</a>{% endif %}
+    <span>第 {{ page }} 页</span>
+    {% if has_next %}<a href="{{ url_for('admin', q=query, status=status, page=page+1) }}">下一页</a>{% endif %}
+  </nav>
+  {% endif %}
+</main>
+</body>
+</html>
